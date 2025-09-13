@@ -1,0 +1,10 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Disallow: /api/
+Allow: /
+
+# Medical AI Assistant
+# This application is for healthcare information collection only
+# Not intended for public web crawling
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="description" content="AI-powered medical assistant for pre-consultation symptom assessment" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Medical Assistant Metadata -->
+    <meta name="application-name" content="AI Cardiology Assistant" />
+    <meta name="author" content="Medical AI Team" />
+    <meta name="keywords" content="medical, cardiology, AI, assistant, symptoms, healthcare" />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI Cardiology Assistant" />
+    <meta property="og:description" content="Intelligent pre-consultation symptom assessment for cardiology patients" />
+    <meta property="og:image" content="%PUBLIC_URL%/logo512.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="AI Cardiology Assistant" />
+    <meta property="twitter:description" content="Intelligent pre-consultation symptom assessment for cardiology patients" />
+    <meta property="twitter:image" content="%PUBLIC_URL%/logo512.png" />
+    
+    <!-- Medical App Specific -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Medical Assistant" />
+    
+    <!-- Preconnect to potential external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    
+    <title>AI Cardiology Assistant</title>
+    
+    <!-- Inline critical CSS for medical theme -->
+    <style>
+      /* Loading screen styles */
+      .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      }
+      
+      .loading-icon {
+        width: 64px;
+        height: 64px;
+        background: #2563eb;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        animation: pulse 2s infinite;
+      }
+      
+      .loading-icon::before {
+        content: '🩺';
+        font-size: 28px;
+      }
+      
+      .loading-text {
+        color: #1f2937;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      
+      .loading-subtext {
+        color: #6b7280;
+        font-size: 14px;
+        text-align: center;
+        max-width: 300px;
+      }
+      
+      .loading-progress {
+        width: 200px;
+        height: 4px;
+        background: #e5e7eb;
+        border-radius: 2px;
+        margin-top: 20px;
+        overflow: hidden;
+      }
+      
+      .loading-progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #2563eb, #3b82f6);
+        border-radius: 2px;
+        animation: loading 2s infinite;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+      }
+      
+      @keyframes loading {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+      
+      /* Hide loading screen when app loads */
+      .app-loaded .loading-screen {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h1>🩺 AI Cardiology Assistant</h1>
+        <p>You need to enable JavaScript to run this medical assistant application.</p>
+        <p style="color: #dc2626; font-weight: bold;">
+          For medical emergencies, please call 911 immediately.
+        </p>
+      </div>
+    </noscript>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+      <div class="loading-icon"></div>
+      <div class="loading-text">AI Cardiology Assistant</div>
+      <div class="loading-subtext">
+        Initializing secure medical consultation interface...
+      </div>
+      <div class="loading-progress">
+        <div class="loading-progress-bar"></div>
+      </div>
+    </div>
+    
+    <!-- React App Root -->
+    <div id="root"></div>
+    
+    <!-- Medical Disclaimer Modal (Hidden by default) -->
+    <div id="medical-disclaimer" style="display: none;">
+      <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: white; padding: 30px; border-radius: 10px; max-width: 500px; text-align: center;">
+          <h2 style="color: #dc2626; margin-bottom: 20px;">⚠️ Medical Disclaimer</h2>
+          <p style="margin-bottom: 15px; line-height: 1.6;">
+            This application is for information collection only and does not provide medical advice, 
+            diagnosis, or treatment recommendations.
+          </p>
+          <p style="margin-bottom: 20px; font-weight: bold; color: #dc2626;">
+            For medical emergencies, call 911 immediately.
+          </p>
+          <button onclick="document.getElementById('medical-disclaimer').style.display='none'" 
+                  style="background: #2563eb; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+            I Understand
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Initialize loading screen removal -->
+    <script>
+      // Remove loading screen when React app loads
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          document.body.classList.add('app-loaded');
+          setTimeout(function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+              loadingScreen.remove();
+            }
+          }, 500);
+        }, 1000); // Show loading for at least 1 second
+      });
+      
+      // Show disclaimer on first visit
+      if (!localStorage.getItem('medical_disclaimer_accepted')) {
+        setTimeout(function() {
+          document.getElementById('medical-disclaimer').style.display = 'flex';
+          localStorage.setItem('medical_disclaimer_accepted', 'true');
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>
